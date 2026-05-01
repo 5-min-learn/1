@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-Min Learn | Master Knowledge Fast</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Light Theme Variables */
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --primary-gradient: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            --secondary-gradient: linear-gradient(135deg, #00d2d3, #48dbfb);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --accent-glow: rgba(108, 92, 231, 0.3);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Variables */
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --glass-bg: rgba(15, 23, 42, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            --accent-glow: rgba(162, 155, 254, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+
+        .loader-brain {
+            font-size: 60px;
+            color: #6c5ce7;
+            animation: pulseBrain 1.5s infinite ease-in-out;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulseBrain {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(108, 92, 231, 0.5)); }
+            50% { transform: scale(1.2); filter: drop-shadow(0 0 20px rgba(108, 92, 231, 0.8)); }
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 8%;
+            transition: var(--transition);
+        }
+
+        .header-active {
+            padding: 0.8rem 8%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .subtitle {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.3rem;
+            margin-left: 20px;
+            transition: transform 0.5s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(45deg);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at top right, rgba(108, 92, 231, 0.1), transparent),
+                        radial-gradient(circle at bottom left, rgba(0, 210, 211, 0.1), transparent);
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.8;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 10px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #6c5ce7;
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(108, 92, 231, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .hero-badges {
+            margin-top: 50px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .badge {
+            padding: 8px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- CATEGORIES --- */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .title-underline {
+            width: 80px;
+            height: 5px;
+            background: var(--primary-gradient);
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .cat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 40px 30px;
+            border-radius: 30px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .cat-card:hover {
+            transform: translateY(-15px);
+            border-color: #6c5ce7;
+            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.2);
+        }
+
+        .cat-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cat-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .cat-card p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* --- LESSONS --- */
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .lesson-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 35px;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lesson-card:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .lesson-card .tag {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(108, 92, 231, 0.1);
+            color: #6c5ce7;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        .lesson-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .lesson-card p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .example-box {
+            background: rgba(0, 210, 211, 0.05);
+            border-left: 4px solid #00d2d3;
+            padding: 15px;
+            border-radius: 0 15px 15px 0;
+            margin-top: auto;
+        }
+
+        .example-box strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #00d2d3;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        /* --- DAILY PICK --- */
+        .daily-pick-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            border: 2px solid #6c5ce7;
+            border-radius: 40px;
+            padding: 50px;
+            position: relative;
+            box-shadow: 0 0 50px var(--accent-glow);
+        }
+
+        .daily-label {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-gradient);
+            color: white;
+            padding: 8px 30px;
+            border-radius: 50px;
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .quiz-box {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .quiz-option {
+            width: 100%;
+            padding: 15px 25px;
+            margin: 10px 0;
+            border-radius: 15px;
+            background: var(--bg-color);
+            border: 1px solid var(--glass-border);
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .quiz-option:hover {
+            background: rgba(108, 92, 231, 0.1);
+            border-color: #6c5ce7;
+        }
+
+        .correct {
+            background: #27ae60 !important;
+            color: white !important;
+            border-color: #27ae60 !important;
+        }
+
+        .wrong {
+            background: #e74c3c !important;
+            color: white !important;
+            border-color: #e74c3c !important;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 80px 8% 40px;
+            background: var(--glass-bg);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #6c5ce7;
+            transform: scale(1.2);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass-border);
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 3rem; }
+            nav ul { display: none; } /* Simplified for single file */
+            .header-active { padding: 0.8rem 5%; }
+            .daily-pick-container { padding: 30px; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .hero-btns { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+            .section-title h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <i class="fas fa-brain loader-brain"></i>
+        <h2 style="font-weight: 300; letter-spacing: 4px;">SYNAPSING...</h2>
+    </div>
+
+    <!-- Header -->
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo-box">
+                <span class="logo">5-MIN LEARN</span>
+                <span class="subtitle">Learn fast. Grow smart.</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#lessons">Lessons</a></li>
+                    <li><a href="#daily">Daily Pick</a></li>
+                </ul>
+            </nav>
+
+            <div class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 id="hero-title" data-aos="fade-up">Learn Something in 5 Minutes</h1>
+            <p data-aos="fade-up" data-aos-delay="200">The world's fastest way to boost your brain. Quick knowledge bits, curated for the modern, busy life. No pressure, just growth.</p>
+            
+            <div class="hero-btns" data-aos="fade-up" data-aos-delay="400">
+                <a href="#categories" class="btn btn-primary">Start Learning <i class="fas fa-play"></i></a>
+                <button class="btn btn-secondary" onclick="generateRandomLesson()">Random Lesson <i class="fas fa-shuffle"></i></button>
+            </div>
+
+            <div class="hero-badges" data-aos="fade-up" data-aos-delay="600">
+                <div class="badge"><i class="fas fa-bolt"></i> Fast Learning</div>
+                <div class="badge"><i class="fas fa-brain"></i> Daily Knowledge</div>
+                <div class="badge"><i class="fas fa-rocket"></i> Boost Your Brain</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Choose Your Topic</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="category-grid">
+            <div class="cat-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-head-side-virus"></i>
+                <h3>Psychology</h3>
+                <p>Unlock the mysteries of the human mind and behavior patterns.</p>
+            </div>
+            <div class="cat-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-magic"></i>
+                <h3>Life Hacks</h3>
+                <p>Simple shortcuts that make your daily routines effortless.</p>
+            </div>
+            <div class="cat-card" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-atlas"></i>
+                <h3>General Knowledge</h3>
+                <p>Broaden your horizons with fascinating facts from around the globe.</p>
+            </div>
+            <div class="cat-card" data-aos="zoom-in" data-aos-delay="400">
+                <i class="fas fa-briefcase"></i>
+                <h3>Business Basics</h3>
+                <p>Essential concepts to navigate the professional world with ease.</p>
+            </div>
+            <div class="cat-card" data-aos="zoom-in" data-aos-delay="500">
+                <i class="fas fa-hourglass-start"></i>
+                <h3>Productivity</h3>
+                <p>Master your time and focus to achieve more with less effort.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lessons Section -->
+    <section id="lessons">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Quick Lessons</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="lesson-grid">
+            <!-- Psychology 1 -->
+            <div class="lesson-card" data-aos="fade-up">
+                <span class="tag">Psychology</span>
+                <h3>The Halo Effect</h3>
+                <p>This cognitive bias occurs when our overall impression of a person influences how we feel and think about their character. If someone is physically attractive, we often automatically assume they are also intelligent, kind, and funny.</p>
+                <div class="example-box">
+                    <strong>Real-life Example</strong>
+                    In job interviews, well-dressed candidates are often perceived as more competent, even if their experience is the same as others.
+                </div>
+            </div>
+
+            <!-- Productivity 1 -->
+            <div class="lesson-card" data-aos="fade-up" data-aos-delay="100">
+                <span class="tag">Productivity</span>
+                <h3>The 80/20 Rule (Pareto Principle)</h3>
+                <p>The principle states that 80% of your outcomes come from just 20% of your inputs. In life, a small number of actions produce the majority of your results. Identifying these high-impact tasks is the key to massive efficiency.</p>
+                <div class="example-box">
+                    <strong>Real-life Example</strong>
+                    In a business, usually 80% of sales come from 20% of the clients. Focus on making those 20% happy!
+                </div>
+            </div>
+
+            <!-- Life Hacks 1 -->
+            <div class="lesson-card" data-aos="fade-up" data-aos-delay="200">
+                <span class="tag">Life Hacks</span>
+                <h3>The 2-Minute Rule</h3>
+                <p>The concept is simple: if a task takes less than two minutes to complete, do it immediately. Don't add it to a to-do list, don't schedule it for later—just get it out of the way now.</p>
+                <div class="example-box">
+                    <strong>Real-life Example</strong>
+                    Answering a quick email, hanging up your coat, or washing a single dish. Doing it now prevents "task debt."
+                </div>
+            </div>
+
+            <!-- Business 1 -->
+            <div class="lesson-card" data-aos="fade-up">
+                <span class="tag">Business Basics</span>
+                <h3>Supply and Demand</h3>
+                <p>This is the fundamental backbone of market economies. When many people want something (high demand) but there isn't much of it (low supply), the price goes up. Conversely, if there's too much of a product and nobody wants it, the price drops.</p>
+                <div class="example-box">
+                    <strong>Real-life Example</strong>
+                    Ticket prices for a concert skyrocket when the show is sold out because the demand is higher than the available seats.
+                </div>
+            </div>
+
+            <!-- General Knowledge 1 -->
+            <div class="lesson-card" data-aos="fade-up" data-aos-delay="100">
+                <span class="tag">General Knowledge</span>
+                <h3>Why Is the Sky Blue?</h3>
+                <p>It's due to a phenomenon called Rayleigh scattering. Sunlight consists of all colors of the rainbow. When it hits Earth's atmosphere, it's scattered by gas molecules. Blue light travels in smaller, shorter waves and is scattered more than other colors.</p>
+                <div class="example-box">
+                    <strong>Real-life Example</strong>
+                    The sky looks red at sunset because sunlight has to travel through more atmosphere, scattering away the blue and leaving the longer red waves.
+                </div>
+            </div>
+
+            <!-- Psychology 2 -->
+            <div class="lesson-card" data-aos="fade-up" data-aos-delay="200">
+                <span class="tag">Psychology</span>
+                <h3>Why We Procrastinate</h3>
+                <p>Procrastination isn't about laziness; it's about emotional regulation. Our brains prioritize "short-term mood repair." We avoid a task because it makes us feel anxious, bored, or overwhelmed, seeking immediate comfort instead.</p>
+                <div class="example-box">
+                    <strong>Real-life Example</strong>
+                    Scrolling social media instead of starting a big project is your brain's way of avoiding the stress of the project.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Pick Section -->
+    <section id="daily">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Today’s 5-Min Lesson</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="daily-pick-container" data-aos="flip-up">
+            <div class="daily-label">DAILY PICK</div>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <span class="tag" style="background: rgba(108, 92, 231, 0.1); color: #6c5ce7; padding: 5px 15px; border-radius: 50px; font-weight: 700;">Habit Formation</span>
+                <h3 style="font-size: 2rem; margin: 15px 0;">Habit Stacking</h3>
+                <p style="font-size: 1.1rem; opacity: 0.8; max-width: 700px; margin: 0 auto;">
+                    One of the best ways to build a new habit is to identify a current habit you already do each day and then stack your new behavior on top. The formula is: "After [CURRENT HABIT], I will [NEW HABIT]."
+                </p>
+            </div>
+
+            <div class="quiz-box">
+                <h4 style="margin-bottom: 20px;"><i class="fas fa-question-circle"></i> Quick Check:</h4>
+                <p style="margin-bottom: 15px;">What is the core secret of "Habit Stacking"?</p>
+                <button class="quiz-option" onclick="handleQuiz(this, false)">Doing as many new habits as possible at once.</button>
+                <button class="quiz-option" onclick="handleQuiz(this, true)">Linking a new habit to an existing one.</button>
+                <button class="quiz-option" onclick="handleQuiz(this, false)">Watching others do the habit first.</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo-box">
+                <span class="logo">5-MIN LEARN</span>
+                <span class="subtitle">Quick knowledge for curious minds.</span>
+            </div>
+            
+            <nav>
+                <ul style="display: flex; gap: 20px;">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Topics</a></li>
+                    <li><a href="#lessons">Archive</a></li>
+                </ul>
+            </nav>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Learn Something in 5 Minutes - A Smart City Educational Initiative.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Preloader Logic
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                    startTyping();
+                }, 800);
+            }, 1500);
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('header-active');
+            } else {
+                navbar.classList.remove('header-active');
+            }
+        });
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const themeIcon = themeToggle.querySelector('i');
+
+        themeToggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'light') {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check local storage for theme
+        if (localStorage.getItem('theme') === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        // Typing Animation
+        function startTyping() {
+            const title = document.getElementById('hero-title');
+            const originalText = title.innerText;
+            title.innerText = '';
+            let i = 0;
+
+            function type() {
+                if (i < originalText.length) {
+                    title.innerHTML += originalText.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+
+        // Quiz Logic
+        function handleQuiz(btn, isCorrect) {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none'); // Disable further clicks
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                btn.innerHTML += ' <i class="fas fa-check-circle"></i> Correct!';
+            } else {
+                btn.classList.add('wrong');
+                btn.innerHTML += ' <i class="fas fa-times-circle"></i> Try again tomorrow!';
+                // Find and highlight correct one
+                options.forEach(opt => {
+                    if (opt.innerText.includes('Linking a new habit')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+        }
+
+        // Random Lesson Generator
+        const lessonsData = [
+            "The Zeigarnik Effect: We remember uncompleted tasks better than completed ones.",
+            "The Pratfall Effect: Highly competent people become more likable after making a small mistake.",
+            "Parkinson's Law: Work expands to fill the time available for its completion.",
+            "The IKEA Effect: We place a higher value on products we partially created ourselves.",
+            "Rubber Ducking: Explaining a problem to an inanimate object often leads to the solution."
+        ];
+
+        function generateRandomLesson() {
+            const randomLesson = lessonsData[Math.floor(Math.random() * lessonsData.length)];
+            alert("🚀 YOUR RANDOM 5-SEC BOOST:\n\n" + randomLesson);
+        }
+
+        // Smooth Scroll for Nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
